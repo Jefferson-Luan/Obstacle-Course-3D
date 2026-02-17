@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Obstacle Course 3D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #111;
+    font-family: Arial, sans-serif;
+    color: white;
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+}
+
+#hud div {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+#playerNick {
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+#speedVal {
+    color: #00ff41;
+    cursor: pointer;
+}
+
+/* Start Screen */
+#startScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#startScreen input {
+    padding: 10px;
+    font-size: 18px;
+    margin-bottom: 10px;
+    border: none;
+}
+
+#startBtn {
+    padding: 12px 30px;
+    font-size: 18px;
+    border: none;
+    background: #00ff41;
+    cursor: pointer;
+}
+
+/* BOTÃO CRÉDITOS */
+#creditsBtn {
+    margin-top: 8px;
+    padding: 6px 18px;
+    font-size: 13px;
+    border: none;
+    background: #222;
+    color: #00ffcc;
+    cursor: pointer;
+}
+
+/* ABA CRÉDITOS */
+#creditsScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 40;
+    text-align: center;
+}
+
+#creditsScreen h2 {
+    margin-bottom: 15px;
+}
+
+#closeCredits {
+    margin-top: 20px;
+    padding: 8px 20px;
+    border: none;
+    background: #00ff41;
+    cursor: pointer;
+}
+
+/* Game Over */
+#gameOverScreen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+}
+
+#restartBtn {
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+/* Botões mobile */
+.controlBtn {
+    position: absolute;
+    bottom: 40px;
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    user-select: none;
+}
+
+.controlBtn span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+#leftBtn { left: 40px; }
+#rightBtn { right: 40px; }
+</style>
+</head>
+
+<body>
+
+<div id="hud">
+    <div>Nick: <span id="playerNick">Player</span></div>
+    <div>Laps: <span id="lap">0</span></div>
+    <div>Velocidade: <span id="speedVal">50</span> KM</div>
+    <div>Recorde: <span id="highScore">0</span></div>
+</div>
+
+<div id="startScreen">
+    <h1>Obstacle Course 3D</h1>
+    <input id="nickInput" placeholder="Digite seu nick">
+    <button id="startBtn">START</button>
+
+    <button id="creditsBtn">Créditos</button>
+</div>
+
+<!-- ABA DE CRÉDITOS -->
+<div id="creditsScreen">
+    <h2>Créditos</h2>
+<div>
+    Creator: Jefferson Luan<br><br>
+    Made in Brazil - Ceará <br><br>
+
+    <span style="font-size:12px; opacity:0.7;">
+        Criado dia 10/02/2026<br>
+        Lançado dia 15/02/2026
+    </span>
+    <br><br>
+
+    •••
+</div>
+    <button id="closeCredits">Voltar</button>
+</div>
+
+<div id="gameOverScreen">
+    <h2>Game Over</h2>
+    <div>Laps: <span id="finalScore">0</span></div>
+    <button id="restartBtn">Reiniciar</button>
+</div>
+
+<div id="leftBtn" class="controlBtn"><span>◀</span></div>
+<div id="rightBtn" class="controlBtn"><span>▶</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+
+<script>
+const creditsBtn = document.getElementById("creditsBtn");
+const creditsScreen = document.getElementById("creditsScreen");
+const closeCredits = document.getElementById("closeCredits");
+
+creditsBtn.onclick = () => {
+    creditsScreen.style.display = "flex";
+};
+
+closeCredits.onclick = () => {
+    creditsScreen.style.display = "none";
+};
+</script>
+
+</body>
+  </html>
